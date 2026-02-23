@@ -1,0 +1,973 @@
+@prefix : <http://www.professors.com/ontology/professors.owl/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.professors.com/ontology/professors.owl/> .
+
+<http://www.professors.com/ontology/professors.owl> rdf:type owl:Ontology ;
+                                                     rdfs:comment "An intelligent academic knowledge graph that connects professors, students, and research labs based on shared expertise and collaborative history, enabling semantic discovery of research trends and institutional capacity."@en .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.professors.com/ontology/professors.owl/affectsKnowledge
+:affectsKnowledge rdf:type owl:ObjectProperty .
+
+
+###  http://www.professors.com/ontology/professors.owl/coAuthoredWith
+:coAuthoredWith rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf :interpersonal ;
+                rdf:type owl:SymmetricProperty ;
+                rdfs:domain :Person ;
+                rdfs:range :Person .
+
+
+###  http://www.professors.com/ontology/professors.owl/coversTopic
+:coversTopic rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf :affectsKnowledge ;
+             rdf:type owl:AsymmetricProperty ;
+             rdfs:domain :Document ;
+             rdfs:range :KnowledgeDomain ;
+             rdfs:comment "The research domain a paper is addressing"@en .
+
+
+###  http://www.professors.com/ontology/professors.owl/focusesOn
+:focusesOn rdf:type owl:ObjectProperty ;
+           rdfs:subPropertyOf :affectsKnowledge ;
+           rdfs:domain :Laboratory ;
+           rdfs:range :KnowledgeDomain ;
+           rdfs:comment "The research domains a lab is focusing on"@en .
+
+
+###  http://www.professors.com/ontology/professors.owl/hasAffiliation
+:hasAffiliation rdf:type owl:ObjectProperty ;
+                rdfs:domain :Person ;
+                rdfs:range :Organization ;
+                rdfs:comment "A grouping property for object properties which define relationships between person class objects and organization class objects"@en .
+
+
+###  http://www.professors.com/ontology/professors.owl/hasAlumni
+:hasAlumni rdf:type owl:ObjectProperty ;
+           rdfs:subPropertyOf :hasAffiliation ;
+           owl:inverseOf :studiedAt ;
+           rdfs:domain :EducationalInstitution ;
+           rdfs:range :Person .
+
+
+###  http://www.professors.com/ontology/professors.owl/hasCollaboratedWith
+:hasCollaboratedWith rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf :coAuthoredWith ;
+                     rdf:type owl:SymmetricProperty .
+
+
+###  http://www.professors.com/ontology/professors.owl/hasLocation
+:hasLocation rdf:type owl:ObjectProperty ;
+             owl:inverseOf :isLocatedIn ;
+             rdf:type owl:TransitiveProperty .
+
+
+###  http://www.professors.com/ontology/professors.owl/hasPublished
+:hasPublished rdf:type owl:ObjectProperty ;
+              rdfs:subPropertyOf :publication ;
+              owl:inverseOf :isPublishedBy ;
+              rdf:type owl:AsymmetricProperty ;
+              rdfs:domain :Person ;
+              rdfs:range :Document .
+
+
+###  http://www.professors.com/ontology/professors.owl/hasResearchInterest
+:hasResearchInterest rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf :affectsKnowledge ;
+                     rdf:type owl:AsymmetricProperty ;
+                     rdfs:domain :Person ;
+                     rdfs:range :KnowledgeDomain ;
+                     rdfs:comment "Many different research domains the person is interested in"@en .
+
+
+###  http://www.professors.com/ontology/professors.owl/hasSubField
+:hasSubField rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf :knowledgeStructure ;
+             owl:inverseOf :isSubFieldOf ;
+             rdf:type owl:TransitiveProperty .
+
+
+###  http://www.professors.com/ontology/professors.owl/hasSubUnit
+:hasSubUnit rdf:type owl:ObjectProperty ;
+            rdfs:subPropertyOf :institutionalStructure ;
+            owl:inverseOf :isUnitOf ;
+            rdfs:domain :EducationalInstitution ;
+            rdfs:range :ResearchUnit .
+
+
+###  http://www.professors.com/ontology/professors.owl/hasSupervised
+:hasSupervised rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf :coAuthoredWith ;
+               owl:inverseOf :isSuperviseeOf ;
+               rdf:type owl:AsymmetricProperty ;
+               rdfs:domain :AcademicStaff ;
+               rdfs:range :Researcher .
+
+
+###  http://www.professors.com/ontology/professors.owl/institutionalStructure
+:institutionalStructure rdf:type owl:ObjectProperty ;
+                        rdfs:comment "A grouping property for object properties which define hierachical stucture between sub classes of organization"@en .
+
+
+###  http://www.professors.com/ontology/professors.owl/interpersonal
+:interpersonal rdf:type owl:ObjectProperty ;
+               rdfs:comment "A grouping property for object properties which define relationships between person class objects"@en .
+
+
+###  http://www.professors.com/ontology/professors.owl/isExpertIn
+:isExpertIn rdf:type owl:ObjectProperty ;
+            rdfs:subPropertyOf :affectsKnowledge ;
+            rdf:type owl:AsymmetricProperty ;
+            rdfs:domain :Person ;
+            rdfs:range :KnowledgeDomain ;
+            rdfs:comment "The research domain the person is expert in"@en .
+
+
+###  http://www.professors.com/ontology/professors.owl/isLocatedIn
+:isLocatedIn rdf:type owl:ObjectProperty ,
+                      owl:TransitiveProperty .
+
+
+###  http://www.professors.com/ontology/professors.owl/isMemberOf
+:isMemberOf rdf:type owl:ObjectProperty ;
+            rdfs:subPropertyOf :hasAffiliation ;
+            rdfs:domain :Researcher ;
+            rdfs:range :ResearchUnit .
+
+
+###  http://www.professors.com/ontology/professors.owl/isPublishedBy
+:isPublishedBy rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf :publication ;
+               rdf:type owl:AsymmetricProperty ;
+               rdfs:domain :Document ;
+               rdfs:range :Person .
+
+
+###  http://www.professors.com/ontology/professors.owl/isSubFieldOf
+:isSubFieldOf rdf:type owl:ObjectProperty ;
+              rdfs:subPropertyOf :knowledgeStructure ;
+              rdf:type owl:TransitiveProperty .
+
+
+###  http://www.professors.com/ontology/professors.owl/isSuperviseeOf
+:isSuperviseeOf rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf :coAuthoredWith ;
+                rdf:type owl:AsymmetricProperty ;
+                rdfs:domain :Researcher ;
+                rdfs:range :AcademicStaff .
+
+
+###  http://www.professors.com/ontology/professors.owl/isUnitOf
+:isUnitOf rdf:type owl:ObjectProperty ;
+          rdfs:subPropertyOf :institutionalStructure ;
+          rdfs:domain :ResearchUnit ;
+          rdfs:range :EducationalInstitution .
+
+
+###  http://www.professors.com/ontology/professors.owl/knowledgeStructure
+:knowledgeStructure rdf:type owl:ObjectProperty .
+
+
+###  http://www.professors.com/ontology/professors.owl/publication
+:publication rdf:type owl:ObjectProperty ;
+             rdfs:comment "A grouping property for object properties which define relationships between person class objects and document class objects"@en .
+
+
+###  http://www.professors.com/ontology/professors.owl/studiedAt
+:studiedAt rdf:type owl:ObjectProperty ;
+           rdfs:subPropertyOf :hasAffiliation ;
+           rdfs:domain :Person ;
+           rdfs:range :EducationalInstitution .
+
+
+###  http://www.professors.com/ontology/professors.owl/worksAt
+:worksAt rdf:type owl:ObjectProperty ;
+         rdfs:subPropertyOf :hasAffiliation ;
+         rdfs:domain :AcademicStaff ;
+         rdfs:range :EducationalInstitution .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.professors.com/ontology/professors.owl/hasDOI
+:hasDOI rdf:type owl:DatatypeProperty ;
+        rdfs:domain :Document ;
+        rdfs:range xsd:string .
+
+
+###  http://www.professors.com/ontology/professors.owl/hasTitle
+:hasTitle rdf:type owl:DatatypeProperty ;
+          rdfs:domain :Document ;
+          rdfs:range xsd:string .
+
+
+###  http://www.professors.com/ontology/professors.owl/isPeerReviewed
+:isPeerReviewed rdf:type owl:DatatypeProperty ;
+                rdfs:domain :Document ;
+                rdfs:range xsd:boolean .
+
+
+###  http://www.professors.com/ontology/professors.owl/publishedYear
+:publishedYear rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Document ;
+               rdfs:range xsd:integer .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.professors.com/ontology/professors.owl/AI_Research_Lab
+:AI_Research_Lab rdf:type owl:Class ;
+                 rdfs:subClassOf :Laboratory .
+
+
+###  http://www.professors.com/ontology/professors.owl/AcademicStaff
+:AcademicStaff rdf:type owl:Class ;
+               rdfs:subClassOf :Person .
+
+
+###  http://www.professors.com/ontology/professors.owl/ActiveSupervisor
+:ActiveSupervisor rdf:type owl:Class ;
+                  owl:equivalentClass [ rdf:type owl:Restriction ;
+                                        owl:onProperty :hasSupervised ;
+                                        owl:someValuesFrom :PhD_Student
+                                      ] ;
+                  rdfs:subClassOf :AcademicStaff .
+
+
+###  http://www.professors.com/ontology/professors.owl/Biomedical_Engineering_Dept
+:Biomedical_Engineering_Dept rdf:type owl:Class ;
+                             rdfs:subClassOf :Department .
+
+
+###  http://www.professors.com/ontology/professors.owl/City
+:City rdf:type owl:Class ;
+      rdfs:subClassOf :Location .
+
+
+###  http://www.professors.com/ontology/professors.owl/Computer_Science_and_Engineering_Dept
+:Computer_Science_and_Engineering_Dept rdf:type owl:Class ;
+                                       rdfs:subClassOf :Department .
+
+
+###  http://www.professors.com/ontology/professors.owl/Computer_Vision_Lab
+:Computer_Vision_Lab rdf:type owl:Class ;
+                     rdfs:subClassOf :Laboratory .
+
+
+###  http://www.professors.com/ontology/professors.owl/ConferencePaper
+:ConferencePaper rdf:type owl:Class ;
+                 rdfs:subClassOf :Document ;
+                 owl:disjointWith :JournalArticle .
+
+
+###  http://www.professors.com/ontology/professors.owl/Country
+:Country rdf:type owl:Class ;
+         rdfs:subClassOf :Location .
+
+
+###  http://www.professors.com/ontology/professors.owl/Data_Science_and_AI_Dept
+:Data_Science_and_AI_Dept rdf:type owl:Class ;
+                          rdfs:subClassOf :Department .
+
+
+###  http://www.professors.com/ontology/professors.owl/Department
+:Department rdf:type owl:Class ;
+            rdfs:subClassOf :ResearchUnit ;
+            owl:disjointWith :Laboratory .
+
+
+###  http://www.professors.com/ontology/professors.owl/District
+:District rdf:type owl:Class ;
+          rdfs:subClassOf :Location .
+
+
+###  http://www.professors.com/ontology/professors.owl/Document
+:Document rdf:type owl:Class .
+
+
+###  http://www.professors.com/ontology/professors.owl/EducationalInstitution
+:EducationalInstitution rdf:type owl:Class ;
+                        rdfs:subClassOf :Organization ;
+                        owl:disjointWith :ResearchUnit .
+
+
+###  http://www.professors.com/ontology/professors.owl/Electrical_and_Electronic_Engineering_Dept
+:Electrical_and_Electronic_Engineering_Dept rdf:type owl:Class ;
+                                            rdfs:subClassOf :Department .
+
+
+###  http://www.professors.com/ontology/professors.owl/Electronic_and_Telecommunication_Engineering_Dept
+:Electronic_and_Telecommunication_Engineering_Dept rdf:type owl:Class ;
+                                                   rdfs:subClassOf :Department .
+
+
+###  http://www.professors.com/ontology/professors.owl/HCI_Lab
+:HCI_Lab rdf:type owl:Class ;
+         rdfs:subClassOf :Laboratory .
+
+
+###  http://www.professors.com/ontology/professors.owl/Information_Technology_Dept
+:Information_Technology_Dept rdf:type owl:Class ;
+                             rdfs:subClassOf :Department .
+
+
+###  http://www.professors.com/ontology/professors.owl/Institute
+:Institute rdf:type owl:Class ;
+           rdfs:subClassOf :EducationalInstitution .
+
+
+###  http://www.professors.com/ontology/professors.owl/IoT_Lab
+:IoT_Lab rdf:type owl:Class ;
+         rdfs:subClassOf :Laboratory .
+
+
+###  http://www.professors.com/ontology/professors.owl/JournalArticle
+:JournalArticle rdf:type owl:Class ;
+                rdfs:subClassOf :Document .
+
+
+###  http://www.professors.com/ontology/professors.owl/KnowledgeDomain
+:KnowledgeDomain rdf:type owl:Class .
+
+
+###  http://www.professors.com/ontology/professors.owl/Laboratory
+:Laboratory rdf:type owl:Class ;
+            rdfs:subClassOf :ResearchUnit .
+
+
+###  http://www.professors.com/ontology/professors.owl/Lecturer
+:Lecturer rdf:type owl:Class ;
+          rdfs:subClassOf :AcademicStaff ;
+          owl:disjointWith :Professor .
+
+
+###  http://www.professors.com/ontology/professors.owl/Location
+:Location rdf:type owl:Class .
+
+
+###  http://www.professors.com/ontology/professors.owl/MajorField
+:MajorField rdf:type owl:Class ;
+            rdfs:subClassOf :KnowledgeDomain .
+
+
+###  http://www.professors.com/ontology/professors.owl/Multi_Disciplinary_Lab
+:Multi_Disciplinary_Lab rdf:type owl:Class ;
+                        owl:equivalentClass [ rdf:type owl:Restriction ;
+                                              owl:onProperty :focusesOn ;
+                                              owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+                                              owl:onClass :Specialization
+                                            ] ;
+                        rdfs:subClassOf :Laboratory .
+
+
+###  http://www.professors.com/ontology/professors.owl/Organization
+:Organization rdf:type owl:Class .
+
+
+###  http://www.professors.com/ontology/professors.owl/Person
+:Person rdf:type owl:Class .
+
+
+###  http://www.professors.com/ontology/professors.owl/PhD_Student
+:PhD_Student rdf:type owl:Class ;
+             rdfs:subClassOf :Researcher ;
+             owl:disjointWith :PostDoc .
+
+
+###  http://www.professors.com/ontology/professors.owl/PostDoc
+:PostDoc rdf:type owl:Class ;
+         rdfs:subClassOf :Researcher .
+
+
+###  http://www.professors.com/ontology/professors.owl/Professor
+:Professor rdf:type owl:Class ;
+           rdfs:subClassOf :AcademicStaff .
+
+
+###  http://www.professors.com/ontology/professors.owl/ResearchUnit
+:ResearchUnit rdf:type owl:Class ;
+              rdfs:subClassOf :Organization ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty :isUnitOf ;
+                                owl:someValuesFrom :EducationalInstitution
+                              ] .
+
+
+###  http://www.professors.com/ontology/professors.owl/Researcher
+:Researcher rdf:type owl:Class ;
+            rdfs:subClassOf :Person .
+
+
+###  http://www.professors.com/ontology/professors.owl/Robotics_Lab
+:Robotics_Lab rdf:type owl:Class ;
+              rdfs:subClassOf :Laboratory .
+
+
+###  http://www.professors.com/ontology/professors.owl/Software_Systems_and_Cybersecurity_Dept
+:Software_Systems_and_Cybersecurity_Dept rdf:type owl:Class ;
+                                         rdfs:subClassOf :Department .
+
+
+###  http://www.professors.com/ontology/professors.owl/Specialization
+:Specialization rdf:type owl:Class ;
+                rdfs:subClassOf :KnowledgeDomain .
+
+
+###  http://www.professors.com/ontology/professors.owl/StateOrProvince
+:StateOrProvince rdf:type owl:Class ;
+                 rdfs:subClassOf :Location .
+
+
+###  http://www.professors.com/ontology/professors.owl/SubField
+:SubField rdf:type owl:Class ;
+          rdfs:subClassOf :KnowledgeDomain .
+
+
+###  http://www.professors.com/ontology/professors.owl/University
+:University rdf:type owl:Class ;
+            rdfs:subClassOf :EducationalInstitution .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.professors.com/ontology/professors.owl/AI_Safety_Conf
+:AI_Safety_Conf rdf:type owl:NamedIndividual ,
+                         :ConferencePaper .
+
+
+###  http://www.professors.com/ontology/professors.owl/AI_Safety_Workshop_2023
+:AI_Safety_Workshop_2023 rdf:type owl:NamedIndividual ,
+                                  :ConferencePaper .
+
+
+###  http://www.professors.com/ontology/professors.owl/Artificial_Intelligence
+:Artificial_Intelligence rdf:type owl:NamedIndividual ,
+                                  :Specialization ;
+                         :hasSubField :Computer_Vision ,
+                                      :Machine_Learning ,
+                                      :Natural_Language_Processing .
+
+
+###  http://www.professors.com/ontology/professors.owl/Australia
+:Australia rdf:type owl:NamedIndividual ,
+                    :Country .
+
+
+###  http://www.professors.com/ontology/professors.owl/Blockchain_Summit_Paper
+:Blockchain_Summit_Paper rdf:type owl:NamedIndividual ,
+                                  :ConferencePaper .
+
+
+###  http://www.professors.com/ontology/professors.owl/Business
+:Business rdf:type owl:NamedIndividual .
+
+
+###  http://www.professors.com/ontology/professors.owl/Central_Province
+:Central_Province rdf:type owl:NamedIndividual ,
+                           :StateOrProvince ;
+                  :isLocatedIn :Sri_Lanka .
+
+
+###  http://www.professors.com/ontology/professors.owl/Colombo
+:Colombo rdf:type owl:NamedIndividual ,
+                  :District ;
+         :isLocatedIn :Western_Province .
+
+
+###  http://www.professors.com/ontology/professors.owl/Computer_Science
+:Computer_Science rdf:type owl:NamedIndividual ,
+                           :MajorField ;
+                  :hasSubField :Artificial_Intelligence .
+
+
+###  http://www.professors.com/ontology/professors.owl/Computer_Vision
+:Computer_Vision rdf:type owl:NamedIndividual ,
+                          :SubField ;
+                 :isSubFieldOf :Artificial_Intelligence ,
+                               :Robotics .
+
+
+###  http://www.professors.com/ontology/professors.owl/Data_Science
+:Data_Science rdf:type owl:NamedIndividual ,
+                       :Specialization .
+
+
+###  http://www.professors.com/ontology/professors.owl/Deep_Learning_Journal
+:Deep_Learning_Journal rdf:type owl:NamedIndividual ,
+                                :JournalArticle .
+
+
+###  http://www.professors.com/ontology/professors.owl/Dr_Kasun
+:Dr_Kasun rdf:type owl:NamedIndividual ,
+                   :PostDoc .
+
+
+###  http://www.professors.com/ontology/professors.owl/Dr_Priyanga_Talagala
+:Dr_Priyanga_Talagala rdf:type owl:NamedIndividual ,
+                               :Lecturer ,
+                               :Person ,
+                               :PostDoc ;
+                      :isExpertIn :Natural_Language_Processing ;
+                      :worksAt :University_of_Moratuwa .
+
+
+###  http://www.professors.com/ontology/professors.owl/Dr_Ranga_Rodrigo
+:Dr_Ranga_Rodrigo rdf:type owl:NamedIndividual ,
+                           :Lecturer ,
+                           :Person ;
+                  :hasCollaboratedWith :Prof_Chinthaka_Premachandra ;
+                  :worksAt :University_of_Moratuwa .
+
+
+###  http://www.professors.com/ontology/professors.owl/Dr_Sarah
+:Dr_Sarah rdf:type owl:NamedIndividual ,
+                   :PostDoc .
+
+
+###  http://www.professors.com/ontology/professors.owl/Dr_Thilini_Piyatilake
+:Dr_Thilini_Piyatilake rdf:type owl:NamedIndividual ,
+                                :Lecturer ,
+                                :Person ;
+                       :worksAt :University_of_Moratuwa .
+
+
+###  http://www.professors.com/ontology/professors.owl/Dr_Yoshi
+:Dr_Yoshi rdf:type owl:NamedIndividual ,
+                   :PostDoc .
+
+
+###  http://www.professors.com/ontology/professors.owl/Emotion_Recognition
+:Emotion_Recognition rdf:type owl:NamedIndividual ,
+                              :SubField ;
+                     :isSubFieldOf :Computer_Vision .
+
+
+###  http://www.professors.com/ontology/professors.owl/Engineering
+:Engineering rdf:type owl:NamedIndividual ,
+                      :MajorField ;
+             :hasSubField :Robotics .
+
+
+###  http://www.professors.com/ontology/professors.owl/Gayuni
+:Gayuni rdf:type owl:NamedIndividual ,
+                 :PhD_Student ;
+        :hasPublished :Vision_Paper_2024 ;
+        :isMemberOf :USyd_HCI_Lab ;
+        :isSuperviseeOf :Prof_Anusha_Withana ;
+        :studiedAt :University_of_Moratuwa .
+
+
+###  http://www.professors.com/ontology/professors.owl/HCI
+:HCI rdf:type owl:NamedIndividual ,
+              :SubField .
+
+
+###  http://www.professors.com/ontology/professors.owl/HCI_Study_01
+:HCI_Study_01 rdf:type owl:NamedIndividual ,
+                       :ConferencePaper .
+
+
+###  http://www.professors.com/ontology/professors.owl/HCI_Workshop_2023
+:HCI_Workshop_2023 rdf:type owl:NamedIndividual ,
+                            :ConferencePaper .
+
+
+###  http://www.professors.com/ontology/professors.owl/IoT
+:IoT rdf:type owl:NamedIndividual .
+
+
+###  http://www.professors.com/ontology/professors.owl/IoT_Connectivity_2024
+:IoT_Connectivity_2024 rdf:type owl:NamedIndividual ,
+                                :ConferencePaper .
+
+
+###  http://www.professors.com/ontology/professors.owl/Japan
+:Japan rdf:type owl:NamedIndividual ,
+                :Country .
+
+
+###  http://www.professors.com/ontology/professors.owl/Kandy
+:Kandy rdf:type owl:NamedIndividual ,
+                :District ;
+       :isLocatedIn :Central_Province .
+
+
+###  http://www.professors.com/ontology/professors.owl/Kyoto
+:Kyoto rdf:type owl:NamedIndividual ,
+                :City ;
+       :isLocatedIn :Japan .
+
+
+###  http://www.professors.com/ontology/professors.owl/Lakmina
+:Lakmina rdf:type owl:NamedIndividual ,
+                  :PhD_Student ;
+         :coAuthoredWith :Prof_Subha_Fernando ;
+         :hasPublished :NLP_Trends_Paper ,
+                       :Vision_Review_2024 ;
+         :isMemberOf :UMel_HCI_Lab ;
+         :studiedAt :University_of_Moratuwa .
+
+
+###  http://www.professors.com/ontology/professors.owl/Machine_Learning
+:Machine_Learning rdf:type owl:NamedIndividual ,
+                           :SubField .
+
+
+###  http://www.professors.com/ontology/professors.owl/Malintha
+:Malintha rdf:type owl:NamedIndividual ,
+                   :PhD_Student ;
+          :hasPublished :Vision_Paper_2024 ;
+          :isMemberOf :USyd_HCI_Lab ;
+          :isSuperviseeOf :Prof_Anusha_Withana ;
+          :studiedAt :University_of_Moratuwa .
+
+
+###  http://www.professors.com/ontology/professors.owl/Medicine
+:Medicine rdf:type owl:NamedIndividual ,
+                   :MajorField .
+
+
+###  http://www.professors.com/ontology/professors.owl/Melbourne
+:Melbourne rdf:type owl:NamedIndividual ,
+                    :City ;
+           :isLocatedIn :Victoria .
+
+
+###  http://www.professors.com/ontology/professors.owl/Moratuwa
+:Moratuwa rdf:type owl:NamedIndividual ,
+                   :City ;
+          :isLocatedIn :Colombo .
+
+
+###  http://www.professors.com/ontology/professors.owl/Mr_Takahashi
+:Mr_Takahashi rdf:type owl:NamedIndividual ,
+                       :Lecturer ,
+                       :PhD_Student ;
+              :studiedAt :Unversity_of_Tokyo ;
+              :worksAt :University_of_Melbourne .
+
+
+###  http://www.professors.com/ontology/professors.owl/NLP_Deep_Learning_Review
+:NLP_Deep_Learning_Review rdf:type owl:NamedIndividual ,
+                                   :JournalArticle .
+
+
+###  http://www.professors.com/ontology/professors.owl/NLP_Trends_Paper
+:NLP_Trends_Paper rdf:type owl:NamedIndividual ,
+                           :JournalArticle ;
+                  :hasTitle "Trends in Sinhala Natural Language Processing" ;
+                  :isPeerReviewed "true"^^xsd:boolean ;
+                  :publishedYear 2023 .
+
+
+###  http://www.professors.com/ontology/professors.owl/Natural_Language_Processing
+:Natural_Language_Processing rdf:type owl:NamedIndividual ,
+                                      :SubField .
+
+
+###  http://www.professors.com/ontology/professors.owl/New_South_Wales
+:New_South_Wales rdf:type owl:NamedIndividual ,
+                          :StateOrProvince ;
+                 :isLocatedIn :Australia .
+
+
+###  http://www.professors.com/ontology/professors.owl/Object_Detection
+:Object_Detection rdf:type owl:NamedIndividual ,
+                           :SubField ;
+                  :isSubFieldOf :Computer_Vision .
+
+
+###  http://www.professors.com/ontology/professors.owl/Prof_Alistair_McEwan
+:Prof_Alistair_McEwan rdf:type owl:NamedIndividual ,
+                               :Person ,
+                               :Professor ;
+                      :hasResearchInterest :Emotion_Recognition ;
+                      :worksAt :University_of_Sydney .
+
+
+###  http://www.professors.com/ontology/professors.owl/Prof_Anusha_Withana
+:Prof_Anusha_Withana rdf:type owl:NamedIndividual ,
+                              :Person ,
+                              :Professor ;
+                     :hasCollaboratedWith :Prof_Alistair_McEwan ,
+                                          :Prof_Hideki_Koike ,
+                                          :Prof_Masahiko_Inami ;
+                     :hasPublished :Vision_Paper_2024 ;
+                     :hasSupervised :Gayuni ,
+                                    :Mr_Takahashi ;
+                     :isExpertIn :Object_Detection ;
+                     :worksAt :University_of_Sydney .
+
+
+###  http://www.professors.com/ontology/professors.owl/Prof_Chinthaka_Premachandra
+:Prof_Chinthaka_Premachandra rdf:type owl:NamedIndividual ,
+                                      :Person ,
+                                      :Professor ;
+                             :hasCollaboratedWith :Prof_Subha_Fernando ;
+                             :isExpertIn :Object_Detection ;
+                             :worksAt :Shibaura_Institute_of_Technology .
+
+
+###  http://www.professors.com/ontology/professors.owl/Prof_Hideki_Koike
+:Prof_Hideki_Koike rdf:type owl:NamedIndividual ,
+                            :Person ,
+                            :Professor ;
+                   :hasCollaboratedWith :Prof_Chinthaka_Premachandra ;
+                   :isExpertIn :HCI ;
+                   :worksAt :Tokyo_Institute_of_Technology .
+
+
+###  http://www.professors.com/ontology/professors.owl/Prof_Masahiko_Inami
+:Prof_Masahiko_Inami rdf:type owl:NamedIndividual ,
+                              :Person ,
+                              :Professor ;
+                     :isExpertIn :HCI ;
+                     :worksAt :Unversity_of_Tokyo .
+
+
+###  http://www.professors.com/ontology/professors.owl/Prof_Subha_Fernando
+:Prof_Subha_Fernando rdf:type owl:NamedIndividual ,
+                              :Person ,
+                              :Professor ;
+                     :hasPublished :NLP_Trends_Paper ;
+                     :hasSupervised :Lakmina ,
+                                    :Vishwani ;
+                     :isExpertIn :Natural_Language_Processing ;
+                     :worksAt :University_of_Moratuwa .
+
+
+###  http://www.professors.com/ontology/professors.owl/Prof_Thushari_Silva
+:Prof_Thushari_Silva rdf:type owl:NamedIndividual ,
+                              :Person ,
+                              :Professor ;
+                     :worksAt :University_of_Moratuwa .
+
+
+###  http://www.professors.com/ontology/professors.owl/Quantum_Computing_Overview
+:Quantum_Computing_Overview rdf:type owl:NamedIndividual ,
+                                     :JournalArticle .
+
+
+###  http://www.professors.com/ontology/professors.owl/RealTime_Data_Processing_Conf
+:RealTime_Data_Processing_Conf rdf:type owl:NamedIndividual ,
+                                        :ConferencePaper .
+
+
+###  http://www.professors.com/ontology/professors.owl/Robotics
+:Robotics rdf:type owl:NamedIndividual ,
+                   :Specialization ;
+          :hasSubField :Computer_Vision .
+
+
+###  http://www.professors.com/ontology/professors.owl/Robotics_Ethics_Journal
+:Robotics_Ethics_Journal rdf:type owl:NamedIndividual ,
+                                  :JournalArticle .
+
+
+###  http://www.professors.com/ontology/professors.owl/Robotics_Symposium_01
+:Robotics_Symposium_01 rdf:type owl:NamedIndividual ,
+                                :ConferencePaper .
+
+
+###  http://www.professors.com/ontology/professors.owl/SIT_HCI_Lab
+:SIT_HCI_Lab rdf:type owl:NamedIndividual ,
+                      :HCI_Lab ;
+             :focusesOn :Artificial_Intelligence ,
+                        :HCI ,
+                        :Robotics ;
+             :isUnitOf :Shibaura_Institute_of_Technology .
+
+
+###  http://www.professors.com/ontology/professors.owl/SIT_IoT_Lab
+:SIT_IoT_Lab rdf:type owl:NamedIndividual ,
+                      :IoT_Lab ;
+             :isUnitOf :Shibaura_Institute_of_Technology .
+
+
+###  http://www.professors.com/ontology/professors.owl/Semantic_Web_Trends_2025
+:Semantic_Web_Trends_2025 rdf:type owl:NamedIndividual ,
+                                   :JournalArticle .
+
+
+###  http://www.professors.com/ontology/professors.owl/Shibaura_Institute_of_Technology
+:Shibaura_Institute_of_Technology rdf:type owl:NamedIndividual ,
+                                           :Institute ,
+                                           :University ;
+                                  :isLocatedIn :Tokyo .
+
+
+###  http://www.professors.com/ontology/professors.owl/Sri_Lanka
+:Sri_Lanka rdf:type owl:NamedIndividual ,
+                    :Country .
+
+
+###  http://www.professors.com/ontology/professors.owl/Structural_Engineering
+:Structural_Engineering rdf:type owl:NamedIndividual ,
+                                 :Specialization .
+
+
+###  http://www.professors.com/ontology/professors.owl/Sydney
+:Sydney rdf:type owl:NamedIndividual ,
+                 :City ;
+        :isLocatedIn :New_South_Wales .
+
+
+###  http://www.professors.com/ontology/professors.owl/TIoT_HCI_Lab
+:TIoT_HCI_Lab rdf:type owl:NamedIndividual ,
+                       :HCI_Lab ;
+              :focusesOn :HCI ;
+              :isUnitOf :Tokyo_Institute_of_Technology .
+
+
+###  http://www.professors.com/ontology/professors.owl/Tokyo
+:Tokyo rdf:type owl:NamedIndividual ,
+                :City ;
+       :isLocatedIn :Japan .
+
+
+###  http://www.professors.com/ontology/professors.owl/Tokyo_Institute_of_Technology
+:Tokyo_Institute_of_Technology rdf:type owl:NamedIndividual ,
+                                        :Institute ,
+                                        :University ;
+                               :isLocatedIn :Tokyo .
+
+
+###  http://www.professors.com/ontology/professors.owl/UMel_HCI_Lab
+:UMel_HCI_Lab rdf:type owl:NamedIndividual ,
+                       :HCI_Lab ;
+              :focusesOn :HCI ;
+              :isUnitOf :University_of_Melbourne .
+
+
+###  http://www.professors.com/ontology/professors.owl/USyd_HCI_Lab
+:USyd_HCI_Lab rdf:type owl:NamedIndividual ,
+                       :HCI_Lab ;
+              :focusesOn :HCI ;
+              :isUnitOf :University_of_Sydney .
+
+
+###  http://www.professors.com/ontology/professors.owl/University_of_Melbourne
+:University_of_Melbourne rdf:type owl:NamedIndividual ,
+                                  :University ;
+                         :isLocatedIn :Melbourne .
+
+
+###  http://www.professors.com/ontology/professors.owl/University_of_Moratuwa
+:University_of_Moratuwa rdf:type owl:NamedIndividual ,
+                                 :University ;
+                        :isLocatedIn :Moratuwa .
+
+
+###  http://www.professors.com/ontology/professors.owl/University_of_Sydney
+:University_of_Sydney rdf:type owl:NamedIndividual ,
+                               :University ;
+                      :isLocatedIn :Sydney .
+
+
+###  http://www.professors.com/ontology/professors.owl/Unversity_of_Tokyo
+:Unversity_of_Tokyo rdf:type owl:NamedIndividual ,
+                             :University ;
+                    :isLocatedIn :Tokyo .
+
+
+###  http://www.professors.com/ontology/professors.owl/UoM_IoT_Lab
+:UoM_IoT_Lab rdf:type owl:NamedIndividual ,
+                      :IoT_Lab ;
+             :isUnitOf :University_of_Moratuwa .
+
+
+###  http://www.professors.com/ontology/professors.owl/UoM_Robotics_Lab
+:UoM_Robotics_Lab rdf:type owl:NamedIndividual ,
+                           :Robotics_Lab ;
+                  :focusesOn :Artificial_Intelligence ,
+                             :Robotics ,
+                             :Structural_Engineering .
+
+
+###  http://www.professors.com/ontology/professors.owl/UoT_Department_of_Information_Technology
+:UoT_Department_of_Information_Technology rdf:type owl:NamedIndividual ,
+                                                   :Computer_Science_and_Engineering_Dept ;
+                                          :isUnitOf :Unversity_of_Tokyo .
+
+
+###  http://www.professors.com/ontology/professors.owl/UoT_HCI_Lab
+:UoT_HCI_Lab rdf:type owl:NamedIndividual ,
+                      :HCI_Lab ;
+             :focusesOn :HCI ;
+             :isUnitOf :Unversity_of_Tokyo .
+
+
+###  http://www.professors.com/ontology/professors.owl/UoT_IoT_Lab
+:UoT_IoT_Lab rdf:type owl:NamedIndividual ,
+                      :IoT_Lab ;
+             :isUnitOf :Unversity_of_Tokyo .
+
+
+###  http://www.professors.com/ontology/professors.owl/Victoria
+:Victoria rdf:type owl:NamedIndividual ,
+                   :StateOrProvince ;
+          :isLocatedIn :Australia .
+
+
+###  http://www.professors.com/ontology/professors.owl/Vishwani
+:Vishwani rdf:type owl:NamedIndividual ,
+                   :PhD_Student ;
+          :hasPublished :Vision_Review_2024 ;
+          :isMemberOf :UMel_HCI_Lab ;
+          :studiedAt :University_of_Moratuwa .
+
+
+###  http://www.professors.com/ontology/professors.owl/Vision_Paper_2024
+:Vision_Paper_2024 rdf:type owl:NamedIndividual ,
+                            :JournalArticle ;
+                   :coversTopic :Object_Detection ;
+                   :isPublishedBy :Gayuni ,
+                                  :Malintha ,
+                                  :Prof_Anusha_Withana ;
+                   :hasDOI "10.1101/vis2024" ;
+                   :hasTitle "Advanced Feature Extraction in Vision" ;
+                   :isPeerReviewed "true"^^xsd:boolean ;
+                   :publishedYear 2024 .
+
+
+###  http://www.professors.com/ontology/professors.owl/Vision_Review_2024
+:Vision_Review_2024 rdf:type owl:NamedIndividual ,
+                             :JournalArticle ;
+                    :coversTopic :Emotion_Recognition ;
+                    :isPublishedBy :Lakmina ,
+                                   :Vishwani .
+
+
+###  http://www.professors.com/ontology/professors.owl/Western_Province
+:Western_Province rdf:type owl:NamedIndividual ,
+                           :StateOrProvince ;
+                  :isLocatedIn :Sri_Lanka .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Computer_Vision_Lab
+                :HCI_Lab
+                :IoT_Lab
+                :Robotics_Lab
+              )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
