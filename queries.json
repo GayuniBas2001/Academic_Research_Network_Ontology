@@ -1,0 +1,19 @@
+{
+  "CQ1: Australian Universities' Robotics Output": "PREFIX : <http://www.professors.com/ontology/professors.owl/>\nSELECT ?university (COUNT(DISTINCT ?doc) AS ?output)\nWHERE {\n  ?university a :University .\n  ?university :isLocatedIn* :Australia .\n  ?person (:worksAt|(:isMemberOf/:isUnitOf)) ?university .\n  ?person :hasPublished ?doc .\n  ?doc :coversTopic ?topic .\n  ?topic :isSubFieldOf* :Robotics .\n}\nGROUP BY ?university ORDER BY DESC(?output)",
+  
+  "CQ2: Professors at USyd in Computer Vision": "PREFIX : <http://www.professors.com/ontology/professors.owl/>\nSELECT DISTINCT ?professor\nWHERE {\n  ?professor a :Professor ; :worksAt :University_of_Sydney .\n  { ?professor :isExpertIn ?topic } UNION { ?professor :hasResearchInterest ?topic }\n  ?topic :isSubFieldOf* :Computer_Vision .\n}",
+  
+  "CQ3: Dr. Anusha's Extended Collaborators": "PREFIX : <http://www.professors.com/ontology/professors.owl/>\nSELECT DISTINCT ?collaborator\nWHERE {\n  :Prof_Anusha_Withana :hasCollaboratedWith+ ?collaborator .\n  FILTER(?collaborator != :Prof_Anusha_Withana)\n}",
+  
+  "CQ4: HCI Collaborators at Different Institutions": "PREFIX : <http://www.professors.com/ontology/professors.owl/>\nSELECT DISTINCT ?collab ?otherUni\nWHERE {\n  :Prof_Anusha_Withana :hasCollaboratedWith ?collab .\n  :Prof_Anusha_Withana :worksAt ?myUni .\n  ?collab :worksAt ?otherUni .\n  ?collab :isExpertIn :HCI .\n  FILTER(?myUni != ?otherUni)\n}",
+  
+  "CQ5: UoM Alumni Studying in Australia": "PREFIX : <http://www.professors.com/ontology/professors.owl/>\nSELECT ?person ?uni\nWHERE {\n  ?person :studiedAt :University_of_Moratuwa .\n  ?person :isMemberOf ?lab .\n  ?lab :isUnitOf ?uni .\n  ?uni :isLocatedIn+ :Australia .\n}",
+  
+  "CQ6: HCI Labs and Parent Universities": "PREFIX : <http://www.professors.com/ontology/professors.owl/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nSELECT ?lab ?university\nWHERE {\n  ?lab :focusesOn :HCI .\n  ?lab :isUnitOf+ ?university .\n  ?university rdf:type :University .\n}",
+  
+  "CQ7: Expertise Sharing vs. Collaboration Gaps": "PREFIX : <http://www.professors.com/ontology/professors.owl/>\nSELECT DISTINCT ?p1 ?p2 ?expertise\nWHERE {\n  ?p1 :isExpertIn ?expertise .\n  ?p2 :isExpertIn ?expertise .\n  FILTER(STR(?p1) < STR(?p2))\n  FILTER NOT EXISTS { ?p1 :hasCollaboratedWith ?p2 }\n}",
+  
+  "CQ8: PhD Students of Dr. Anusha": "PREFIX : <http://www.professors.com/ontology/professors.owl/>\nSELECT ?student\nWHERE {\n  :Prof_Anusha_Withana :hasSupervised ?student .\n  ?student a :PhD_Student .\n}",
+  
+  "CQ9: Inferred Active Supervisors (Reasoner)": "PREFIX : <http://www.professors.com/ontology/professors.owl/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nSELECT DISTINCT ?supervisor ?student\nWHERE {\n  ?supervisor rdf:type :ActiveSupervisor .\n  ?supervisor :hasSupervised ?student .\n}"
+}
